@@ -659,10 +659,24 @@ Item Level: 80
 	it("weapon-set allocation paths around jewel sockets", function()
 		local spec = build.spec
 		allocNode(spec, 56651, 0)
-		local socket = spec.nodes[60735]
-		assert.truthy(isValueInArray(spec.nodes[26432].path, socket))
+		local targetNode, socket
+		for _, node in pairs(spec.nodes) do
+			if not node.alloc and not node.isJewelSocket and node.type == "Normal" and node.path then
+				for _, pathNode in ipairs(node.path) do
+					if pathNode.isJewelSocket and pathNode.name == "Jewel Socket" then
+						if not targetNode or #node.path < #targetNode.path or (#node.path == #targetNode.path and node.id < targetNode.id) then
+							targetNode = node
+							socket = pathNode
+						end
+						break
+					end
+				end
+			end
+		end
+		assert.is_not_nil(targetNode)
+		assert.truthy(isValueInArray(targetNode.path, socket))
 
-		allocNode(spec, 26432, 1)
+		allocNode(spec, targetNode.id, 1)
 
 		assert.are_not.equals(true, socket.alloc)
 	end)

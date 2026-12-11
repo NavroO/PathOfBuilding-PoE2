@@ -1404,13 +1404,14 @@ describe("TestSkills", function()
 
 	it("Test granted skills with exposure stats make exposure configurable", function()
 		build.skillsTab:PasteSocketGroup("Fireball 20/0  1")
-		local spec = build.spec
-		local brewConcoctionNode = spec.nodes[57141]
-		local shatteringConcoctionNode = spec.nodes[18940]
-		brewConcoctionNode.alloc = true
-		shatteringConcoctionNode.alloc = true
-		spec.allocNodes[brewConcoctionNode.id] = brewConcoctionNode
-		spec.allocNodes[shatteringConcoctionNode.id] = shatteringConcoctionNode
+		build.itemsTab:CreateDisplayItemFromRaw([[
+			Rarity: RARE
+			Test Amulet
+			Gold Amulet
+			--------
+			Grants Skill: Level 1 Shattering Concoction
+		]])
+		build.itemsTab:AddDisplayItem()
 		build.buildFlag = true
 		runCallback("OnFrame")
 		build.calcsTab.input.skill_number = 1

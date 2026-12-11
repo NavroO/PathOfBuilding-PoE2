@@ -163,7 +163,7 @@ function M.OpenAddModPopup(configTab, blockData)
 					addModLine(modSet, statLine, string.format("%s Node", node.type), (not not modList) and not extra)
 				end
 			end
-		else
+		elseif node.stats then
 			local i = 1
 			while node.stats[i] do
 				local combinedLine = node.stats[i]
